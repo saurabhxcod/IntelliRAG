@@ -1,6 +1,8 @@
-# RAG Core Skeleton
+# RAG Core with Embeddings & FAISS
 import os
 from google import genai
+import faiss
+import numpy as np
 
 class RAGSystem:
     def __init__(self):
@@ -10,3 +12,14 @@ class RAGSystem:
         self.chunks = []
         self.index = None
         self.conversation_memory = []
+
+    def _embed(self, texts):
+        if isinstance(texts, str):
+            texts = [texts]
+        response = self.client.models.embed_content(
+            model=self.embed_model,
+            contents=texts,
+            config={'task_type': 'RETRIEVAL_DOCUMENT'}
+        )
+        embeddings = [item.values for item in response.embeddings]
+        return np.array(embeddings, dtype=np.float32)
