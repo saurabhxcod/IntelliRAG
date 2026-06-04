@@ -1,4 +1,4 @@
-# RAG Core with Embeddings & FAISS
+# RAG Core with Retrieval
 import os
 from google import genai
 import faiss
@@ -23,3 +23,6 @@ class RAGSystem:
         )
         embeddings = [item.values for item in response.embeddings]
         return np.array(embeddings, dtype=np.float32)
+
+    def ask(self, question):
+        return "Stub response for query: " + question
